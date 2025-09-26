@@ -1,0 +1,14 @@
+services:
+  fifoweb:
+    container_name: fifowebcontainer
+    build:
+      context: ./fifoapp_web
+      dockerfile: Dockerfile
+    ports:
+      - "8085:5173"
+    networks:
+      - fifonet
+
+networks:
+  fifonet:
+    driver: bridge
